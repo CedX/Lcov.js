@@ -10,4 +10,4 @@ const lines = new LineCoverage({found: 2, hit: 2, data: [
 
 const sourceFile = new SourceFile("/home/CedX/Lcov.js/Fixture.js", {functions, lines});
 const report = new Report("Example", [sourceFile]);
-console.log(report.toString());
+console.log(String(report));

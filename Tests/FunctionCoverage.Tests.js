@@ -6,10 +6,10 @@ import {FunctionCoverage, FunctionData} from "@cedx/lcov";
 describe("FunctionCoverage", () => {
 	context("toString()", () => {
 		it("should return a format like 'FNF:<found>\\nFNH:<hit>'", () => {
-			new FunctionCoverage().toString().should.equal("FNF:0\nFNH:0");
+			String(new FunctionCoverage).should.equal("FNF:0\nFNH:0");
 
 			const data = new FunctionData({executionCount: 3, functionName: "main", lineNumber: 127});
-			new FunctionCoverage({data: [data], found: 23, hit: 11}).toString().should.equal(`${data}\nFNF:23\nFNH:11`);
+			String(new FunctionCoverage({data: [data], found: 23, hit: 11})).should.equal(`${data}\nFNF:23\nFNH:11`);
 		});
 	});
 });
@@ -20,8 +20,8 @@ describe("FunctionCoverage", () => {
 describe("FunctionData", () => {
 	context("toString()", () => {
 		it("should return a format like 'FN:<lineNumber>,<functionName>\\nFNDA:<executionCount>,<functionName>'", () => {
-			new FunctionData().toString().should.equal("FN:0,\nFNDA:0,");
-			new FunctionData({executionCount: 3, functionName: "main", lineNumber: 127}).toString().should.equal("FN:127,main\nFNDA:3,main");
+			String(new FunctionData).should.equal("FN:0,\nFNDA:0,");
+			String(new FunctionData({executionCount: 3, functionName: "main", lineNumber: 127})).should.equal("FN:127,main\nFNDA:3,main");
 		});
 	});
 });

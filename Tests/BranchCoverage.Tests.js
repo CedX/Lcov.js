@@ -6,10 +6,10 @@ import {BranchCoverage, BranchData} from "@cedx/lcov";
 describe("BranchCoverage", () => {
 	context("toString()", () => {
 		it("should return a format like 'BRF:<found>\\nBRH:<hit>'", () => {
-			new BranchCoverage().toString().should.equal("BRF:0\nBRH:0");
+			String(new BranchCoverage).should.equal("BRF:0\nBRH:0");
 
 			const data = new BranchData({blockNumber: 3, branchNumber: 2, lineNumber: 127, taken: 1});
-			new BranchCoverage({data: [data], found: 23, hit: 11}).toString().should.equal(`${data}\nBRF:23\nBRH:11`);
+			String(new BranchCoverage({data: [data], found: 23, hit: 11})).should.equal(`${data}\nBRF:23\nBRH:11`);
 		});
 	});
 });
@@ -20,8 +20,8 @@ describe("BranchCoverage", () => {
 describe("BranchData", () => {
 	context("toString()", () => {
 		it("should return a format like 'BRDA:<lineNumber>,<blockNumber>,<branchNumber>,<taken>'", () => {
-			new BranchData().toString().should.equal("BRDA:0,0,0,-");
-			new BranchData({blockNumber: 3, branchNumber: 2, lineNumber: 127, taken: 1}).toString().should.equal("BRDA:127,3,2,1");
+			String(new BranchData).should.equal("BRDA:0,0,0,-");
+			String(new BranchData({blockNumber: 3, branchNumber: 2, lineNumber: 127, taken: 1})).should.equal("BRDA:127,3,2,1");
 		});
 	});
 });

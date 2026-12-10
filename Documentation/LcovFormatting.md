@@ -15,7 +15,7 @@ const sourceFile = new SourceFile("/home/CedX/Lcov.js/Fixture.js", {
 });
 
 const report = new Report("Example", [sourceFile]);
-console.log(report.toString());
+console.log(String(report));
 ```
 
 The `Report.toString()` method will return a [LCOV](https://github.com/linux-test-project/lcov) report formatted like this:

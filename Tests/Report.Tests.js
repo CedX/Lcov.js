@@ -67,10 +67,10 @@ describe("Report", () => {
 
 	context("toString()", () => {
 		it("should return a format like 'TN:<testName>'", () => {
-			new Report("").toString().should.have.lengthOf(0);
+			String(new Report("")).should.have.lengthOf(0);
 
 			const sourceFile = new SourceFile("");
-			new Report("LcovTest", [sourceFile]).toString().should.equal(`TN:LcovTest\n${sourceFile}`);
+			String(new Report("LcovTest", [sourceFile])).should.equal(`TN:LcovTest\n${sourceFile}`);
 		});
 	});
 

@@ -143,7 +143,7 @@ export class Report {
 	toString(): string {
 		return [
 			...this.testName ? [`${Tokens.TestName}:${this.testName}`] : [],
-			...this.sourceFiles.map(item => item.toString())
+			...this.sourceFiles.map(String)
 		].join("\n");
 	}
 }

@@ -56,9 +56,9 @@ export class SourceFile {
 	 */
 	toString(): string {
 		const output = [`${Tokens.SourceFile}:${this.path}`];
-		if (this.functions) output.push(this.functions.toString());
-		if (this.branches) output.push(this.branches.toString());
-		if (this.lines) output.push(this.lines.toString());
+		if (this.functions) output.push(String(this.functions));
+		if (this.branches) output.push(String(this.branches));
+		if (this.lines) output.push(String(this.lines));
 		output.push(Tokens.EndOfRecord);
 		return output.join("\n");
 	}

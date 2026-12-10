@@ -6,10 +6,10 @@ import {SourceFile} from "@cedx/lcov";
 describe("SourceFile", () => {
 	context("toString()", () => {
 		it("should return a format like 'SF:<path>\\nend_of_record'", () => {
-			new SourceFile("").toString().should.equal("SF:\nend_of_record");
+			String(new SourceFile("")).should.equal("SF:\nend_of_record");
 
 			const record = SourceFile.withCoverage("/home/CedX/Lcov.js");
-			record.toString().should.equal(`SF:/home/CedX/Lcov.js\n${record.functions}\n${record.branches}\n${record.lines}\nend_of_record`);
+			String(record).should.equal(`SF:/home/CedX/Lcov.js\n${record.functions}\n${record.branches}\n${record.lines}\nend_of_record`);
 		});
 	});
 });

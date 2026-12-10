@@ -81,7 +81,7 @@ export class LineCoverage {
 	 */
 	toString(): string {
 		return [
-			...this.data.map(item => item.toString()),
+			...this.data.map(String),
 			`${Tokens.LinesFound}:${this.found}`,
 			`${Tokens.LinesHit}:${this.hit}`
 		].join("\n");

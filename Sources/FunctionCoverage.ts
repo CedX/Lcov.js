@@ -83,7 +83,7 @@ export class FunctionCoverage {
 	 */
 	toString(): string {
 		return [
-			...this.data.map(item => item.toString()),
+			...this.data.map(String),
 			`${Tokens.FunctionsFound}:${this.found}`,
 			`${Tokens.FunctionsHit}:${this.hit}`
 		].join("\n");
